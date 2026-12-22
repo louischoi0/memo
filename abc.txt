@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+    parameters {
+        string(name: 'VERSION', description: '배포할 버전 (예: 1.0.0)')
+    }
+    environment {
+        NEXUS_URL = 'https://nexus.example.com'
+        REPO      = 'maven-releases'
+        GROUP_ID  = 'com.example'
+        ARTIFACT  = 'my-app'
+        TARGET    = 'deploy@10.0.0.10'
+        DEST_DIR  = '/opt/my-app'
+    }
+    stages {
+        stage('Download') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'nexus-cred',
+                        usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {
+                    sh '''
+                        curl -fSL -u "$NEXUS_USER:$NEXUS_PASS" -G \
+                          "$NEXUS_URL/service/rest/v1/search/assets/download" \
+                          --data-urlencode "repository=$REPO" \
+                          --data-urlencode "maven.groupId=$GROUP_ID" \
+                          --data-urlencode "maven.artifactId=$ARTIFACT" \
+                          --data-urlencode "maven.baseVersion=$VERSION" \
+                          --data-urlencode "maven.extension=jar" \
+                          --data-urlencode "maven.classifier=" \
+                          -o "$ARTIFACT.jar"
+                    '''
+                }
+            }
+        }
+        stage('Upload') {
+            steps {
+                sshagent(credentials: ['target-ssh-key']) {
+                    sh 'scp "$ARTIFACT.jar" "$TARGET:$DEST_DIR/"'
+                }
+            }
+        }
+    }
+}
