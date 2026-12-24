@@ -1,0 +1,20 @@
+<category name="MRS_DMZ_MANAGEMENT">
+    <mmi id="23201" level="C" name="SHOW-AP">
+            <info server="MRS,DMZ" dir="cmd" return="1" omc="TRUE" sync="FALSE" />
+            <usage>SHOW-AP (PROC)</usage>
+            <desc lang="en">SHOW PROCESS</desc>
+            <example>SHOW-AP PROC=ALL</example>
+            <example>SHOW-AP PROC=postfix</example>
+            <example>SHOW-AP PROC=haproxy</example>
+            <example>SHOW-AP PROC=pxmon</example>
+            <param name="PROC" datatype="string" option="M">
+                    <p_desc lang="en">process name</p_desc>
+            </param>
+    </mmi>
+    <mmi id="23202" level="C" name="SHOW-RES">
+            <info server="MRS,DMZ" dir="cmd" return="1" omc="TRUE" sync="FALSE" />
+            <usage>SHOW-RES</usage>
+            <desc lang="en">SHOW RESOURCE</desc>
+            <example>SHOW-RES</example>
+    </mmi>
+</category>
