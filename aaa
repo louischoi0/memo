@@ -1,0 +1,5 @@
+mkdir -p /home/jenkins/.ssh
+ssh-keyscan -t ecdsa 222.98.59.171 >> /home/jenkins/.ssh/known_hosts
+chown jenkins: /home/jenkins/.ssh /home/jenkins/.ssh/known_hosts
+chmod 700 /home/jenkins/.ssh
+chmod 600 /home/jenkins/.ssh/known_hosts
