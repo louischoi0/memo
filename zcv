@@ -1,0 +1,90 @@
+
+;============================================================================================
+;                                        Config(Common)
+;============================================================================================
+[Config]
+; 엑셀 초기 폴더
+Config.ExcelPath=C:\
+;기동 시에 no clear 이벤트 표시 여부
+Config.IsInitializeFromDB=True
+Config.InitializeFromDBTime=3
+Config.CompleteRateTimeRange=2
+Config.EventDuplication=True
+; Traffic Refresh Interval
+Config.TrafficInterval=300
+Config.CompleteRateInterval=60
+; 0에 대한 완료율 표시방법 0 또는 1로 표시 바랍니다.(0인경우 0% 1인경우 100%)
+Config.CommonServerIndex=0
+Config.RecordOMCMasking=False
+
+;============================================================================================
+;                                       STAT(통계)
+;============================================================================================
+;PRD
+;COMD.Url=https://aca-az01-prd-mmsg-dbapi-01.lemonsky-4ddeefb4.koreacentral.azurecontainerapps.io
+;DEV
+;COMD.Url=https://aca-az01-dev-mmsg-dbapi-01.blueplant-e6303f73.koreacentral.azurecontainerapps.io
+;LOCAL
+;COMD.Url=https://10.1.14.126:32004
+;============================================================================================
+[STAT]
+STAT.Url=https://aca-az01-dev-mmsg-dbapi-01.blueplant-e6303f73.koreacentral.azurecontainerapps.io
+STAT.Pword=bW1zOmExYjJjM2Q0ZTU=
+
+;============================================================================================
+;                                       COMD(명령어)
+;============================================================================================
+;PRD
+;COMD.Url=https://aca-az01-prd-mmsg-cmd-01.lemonsky-4ddeefb4.koreacentral.azurecontainerapps.io
+;DEV
+;COMD.Url=https://aca-az01-dev-mmsg-cmd-01.blueplant-e6303f73.koreacentral.azurecontainerapps.io
+;LOCAL
+;COMD.Url=https://10.1.14.126:30443
+;============================================================================================
+[COMD]
+COMD.Url=https://aca-az01-dev-mmsg-cmd-01.blueplant-e6303f73.koreacentral.azurecontainerapps.io
+
+;============================================================================================
+;                                       ALRM(알람)
+;============================================================================================
+;PRD
+;ALRM.Url=wss://aca-az01-prd-mmsg-alarm-01.lemonsky-4ddeefb4.koreacentral.azurecontainerapps.io;wss://aca-az01-prd-mmsg-alarm-02.lemonsky-4ddeefb4.koreacentral.azurecontainerapps.io
+;DEV
+;ALRM.Url=wss://aca-az01-dev-mmsg-alarm-01.blueplant-e6303f73.koreacentral.azurecontainerapps.io;wss://aca-az01-dev-mmsg-alarm-02.blueplant-e6303f73.koreacentral.azurecontainerapps.io
+;LOCAL
+;ALRM.Url=wss://10.1.14.126:30443
+;============================================================================================
+[ALRM]
+ALRM.Url=https://aca-az01-dev-mmsg-alarm-01.blueplant-e6303f73.koreacentral.azurecontainerapps.io
+
+;============================================================================================
+;                                       EntraID
+;============================================================================================
+;PRD
+;EntraID.ClientID=603c9041-8b22-4564-bab4-291c03d4e636
+;EntraID.TenantID=e6c9ec09-8430-4a99-bf15-242bc089b409
+;DEV
+;EntraID.ClientID=ebc2629f-8256-46bd-b29b-a35513ec0d0f
+;EntraID.TenantID=e6c9ec09-8430-4a99-bf15-242bc089b409
+;LOCAL
+;EntraID.ClientID=d62facc8-d413-4e0b-97f0-a5bf32079f07
+;EntraID.TenantID=1250faea-3714-4bd5-91cb-b4620507c09d
+;============================================================================================
+[EntraID]
+EntraID.ClientID=603c9041-8b22-4564-bab4-291c03d4e636
+EntraID.TenantID=e6c9ec09-8430-4a99-bf15-242bc089b409
+EntraID.RedirectUri=http://localhost:5000/
+;EntraID사용여부(사용안하면admin으로접속)
+EntraID.Enable=true
+
+;============================================================================================
+;                                        Develop Option
+; 개발자 옵션 = 수정금지
+;============================================================================================
+[DEV]
+;서비스맵 시스템 Title
+DEV.ServiceMapSystemTitle=MMSG 분당/대전
+;통계조회기간(일단위)
+DEV.STATDAY=90
+;Host등록다시보기
+DEV.ChkHosts=true
