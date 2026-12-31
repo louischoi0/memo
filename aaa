@@ -1,30 +1,3 @@
-withCredentials([usernamePassword(credentialsId: 'dmz-proxy-ssh-deploy-2',
-        usernameVariable: 'SSH_USER', passwordVariable: 'SSH_PW')]) {
-    sh '''
-        set +x
-        set -e
-
-        ASK=$(mktemp "$PWD/askpass.XXXXXX")
-        trap 'rm -f "$ASK"' EXIT
-        echo '#!/bin/sh' > "$ASK"
-        echo 'printenv SSH_PW' >> "$ASK"
-        chmod 700 "$ASK"
-
-        if [ -z "$SSH_PW" ]; then
-            echo "ERROR: SSH_PW is empty"
-            exit 1
-        fi
-        if [ "$("$ASK")" != "$SSH_PW" ]; then
-            echo "ERROR: askpass output mismatch"
-            exit 1
-        fi
-        echo "askpass OK, uploading"
-
-        export DISPLAY=:0
-        export SSH_ASKPASS="$ASK"
-
-        setsid scp -v -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o NumberOfPasswordPrompts=1 "$ARTIFACT.jar" "$SSH_USER@$TARGET:$DEST_DIR/" < /dev/null
-
-        echo "upload OK"
-    '''
-}
+import json,sys
+for m in map(json.loads, sys.stdin):
+    if any(r["address"].lower().endswith("@mms.aicent.grx") for r in m["recipients"]): print(m["queue_id"])'
